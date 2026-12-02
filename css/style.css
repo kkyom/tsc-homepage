@@ -1,0 +1,1125 @@
+/*
+ * 티에스씨 주식회사 홈페이지 스타일 (모든 페이지 공용)
+ *
+ * 순서
+ *   1. 디자인 토큰(색·폰트)       5. 메인 페이지 섹션
+ *   2. 기본값                     6. 앱 개발 사업 목록
+ *   3. 공통 부품                   7. 앱 상세(STIN)
+ *   4. 헤더 · 푸터
+ *
+ * 색은 아래 변수 이름으로만 쓴다. 로고 오렌지는 용도별로 나눠 쓴다.
+ *   --color-accent        : 버튼 배경 등 큰 면 (흰 글씨와 대비 확보)
+ *   --color-accent-ink    : 작은 글씨·링크 (흰 배경 대비 4.5:1 이상)
+ *   --color-accent-bright : 일러스트·그래픽 전용 (글씨에 쓰지 않음)
+ *   --color-accent-soft   : 어두운 배경 위 글씨
+ */
+
+/* ===== 1. 디자인 토큰 ===== */
+:root {
+  --font-sans: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-ink: #1F2328;
+  --color-ink-2: #3A3F45;
+  --color-muted: #4A4F55;
+  --color-subtle: #5B6067;
+  --color-line: #E4E4E0;
+  --color-line-strong: #C9CAC5;
+  --color-paper: #FAFAF8;
+  --color-sand: #F6F6F3;
+  --color-night: #16191C;
+  --color-night-line: #2E3338;
+  --color-night-text: #C9CCD1;
+
+  --color-accent: #C2461A;
+  --color-accent-ink: #B83E14;
+  --color-accent-bright: #E8552B;
+  --color-accent-soft: #F08A63;
+
+  --container-site: 1240px;
+}
+
+/* ===== 2. 기본값 ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+html {
+  line-height: 1.5;
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: #FFFFFF;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all; /* 한국어 문단이 단어 중간에서 끊기지 않게 */
+}
+
+h1, h2, h3, h4 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 헤더 높이만큼 띄워서 메뉴로 이동했을 때 제목이 가려지지 않게 */
+section[id],
+.project-group[id] {
+  scroll-margin-top: 88px;
+}
+
+/* ===== 3. 공통 부품 ===== */
+
+/* 화면 가운데 정렬 + 좌우 여백 */
+.container {
+  margin-inline: auto;
+  max-width: var(--container-site);
+  padding-inline: 24px;
+}
+
+/* 제목 위 작은 영문 라벨 (예: 01 — BUSINESS) */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--color-accent-ink);
+}
+
+.eyebrow--dark {
+  color: var(--color-accent-soft);
+}
+
+/* 섹션 큰 제목 */
+.section-title {
+  margin: 12px 0 48px;
+  font-size: 38px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* 모눈종이 배경 (메인 히어로, 앱 목록 상단) */
+.grid-bg {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(#ECECE8 1px, transparent 1px),
+    linear-gradient(90deg, #ECECE8 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* 오렌지 글씨 링크 (예: 앱 개발 사업 보기 →) */
+.text-link {
+  display: inline-block;
+  padding-block: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-accent-ink);
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* 키보드 사용자를 위한 "본문 바로가기" — 평소엔 숨김, Tab 키로 나타남 */
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 50;
+  width: auto;
+  height: auto;
+  clip: auto;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background: var(--color-ink);
+  color: #FFFFFF;
+}
+
+/* 현재 위치 (홈 / 앱 개발 / STIN) */
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--color-subtle);
+}
+
+.breadcrumb a {
+  /* 누르는 영역은 넓게, 보이는 줄 높이는 그대로 */
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.breadcrumb .current {
+  color: var(--color-ink);
+}
+
+/* ===== 4. 헤더 · 푸터 ===== */
+
+/* 모바일: 메뉴는 한 줄 가로 스크롤, 헤더 고정 없음 / 768px 이상: 한 줄 배치 + 상단 고정 */
+.site-header {
+  z-index: 40;
+  border-bottom: 1px solid var(--color-line);
+  background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 24px;
+  padding-top: 12px;
+}
+
+.site-header__logo {
+  display: flex;
+  align-items: center;
+}
+
+.site-header__logo img {
+  height: 44px;
+  width: auto;
+}
+
+.site-nav {
+  margin-inline: -24px;
+  width: calc(100% + 48px);
+  overflow-x: auto;
+  padding-inline: 24px;
+  scrollbar-width: none;
+}
+
+.site-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  column-gap: 20px;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding-block: 12px;
+  color: var(--color-ink);
+  transition: color 0.15s;
+}
+
+.site-nav a:hover {
+  color: var(--color-accent-ink);
+}
+
+.site-nav a[aria-current="page"] {
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--color-accent);
+  font-weight: 700;
+}
+
+/* 엔지니어링 메뉴와 앱 개발 메뉴 사이 세로 구분선 */
+.site-nav .divider {
+  flex-shrink: 0; /* 메뉴가 가로로 넘칠 때 구분선이 눌려 사라지지 않게 */
+  width: 1px;
+  height: 20px;
+  background: var(--color-line-strong);
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  .site-header__inner {
+    padding-block: 12px;
+  }
+
+  .site-nav {
+    margin-inline: 0;
+    width: auto;
+    overflow: visible;
+    padding-inline: 0;
+  }
+
+  .site-nav ul {
+    column-gap: 28px;
+  }
+}
+
+.site-footer {
+  padding: 72px 0 40px;
+  background: var(--color-night);
+  color: var(--color-night-text);
+}
+
+.site-footer__title {
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--color-night-line);
+  font-size: 30px;
+  line-height: 1.375;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.site-footer__info {
+  display: grid;
+  gap: 8px 40px;
+  margin-top: 32px;
+  font-size: 14px;
+  line-height: 1.43;
+}
+
+.site-footer__info .company-name {
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+@media (min-width: 640px) {
+  .site-footer__info {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+.site-footer__copyright {
+  margin-top: 32px;
+  font-size: 13px;
+  color: #8A9097;
+}
+
+/* ===== 5. 메인 페이지 섹션 ===== */
+
+/* 히어로 */
+.hero {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.hero__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+  padding-top: 96px;
+  padding-bottom: 88px;
+}
+
+.hero__text {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+
+.hero__text .eyebrow {
+  margin-bottom: 20px;
+}
+
+.hero__title {
+  font-size: clamp(36px, 5vw, 60px);
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.hero__lead {
+  margin-top: 28px;
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-muted);
+}
+
+.hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.hero__art {
+  display: flex;
+  flex: 1 1 420px;
+  justify-content: center;
+  min-width: 0;
+}
+
+.hero__art svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+}
+
+.button {
+  display: inline-block;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.button--primary {
+  padding: 15px 26px;
+  background: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.button--primary:hover {
+  background: var(--color-accent-ink);
+}
+
+.button--secondary {
+  padding: 14px 24px;
+  border: 1px solid var(--color-line-strong);
+  background: #FFFFFF;
+  color: var(--color-ink);
+}
+
+.button--secondary:hover {
+  border-color: var(--color-ink);
+}
+
+/* 핵심 정보 숫자 4칸 */
+.highlights {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.highlights dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--color-line);
+}
+
+.highlights dl > div {
+  display: flex;
+  flex-direction: column-reverse; /* 숫자(dd)를 위, 설명(dt)을 아래에 */
+  padding: 36px 24px;
+  background: #FFFFFF;
+}
+
+.highlights dl > div:first-child {
+  padding-left: 0;
+}
+
+.highlights dt {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.highlights dd {
+  font-size: 40px;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+/* 사업분야 카드 */
+.business {
+  padding: 112px 0 96px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1px;
+  border: 1px solid var(--color-line);
+  background: var(--color-line);
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 36px 28px 40px;
+  background: #FFFFFF;
+}
+
+.service-card__no {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--color-accent-ink);
+}
+
+.service-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.service-card__en {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--color-subtle);
+}
+
+.service-card__summary {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-ink-2);
+}
+
+.service-card dl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-line);
+  font-size: 14px;
+  line-height: 1.625;
+}
+
+.service-card dt {
+  font-weight: 600;
+}
+
+.service-card dd {
+  color: var(--color-muted);
+}
+
+/* T/K · 기술제안 특화설계 (어두운 띠) */
+.turnkey {
+  padding: 96px 0;
+  background: var(--color-ink);
+  color: #FFFFFF;
+}
+
+.turnkey__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.turnkey__intro {
+  flex: 1 1 320px;
+}
+
+.turnkey__intro h2 {
+  margin: 12px 0 20px;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.turnkey__intro p:last-child {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-night-text);
+}
+
+.turnkey__areas {
+  display: grid;
+  flex: 2 1 560px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+}
+
+.turnkey__areas h3 {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #3D434A;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.turnkey__areas ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  color: #DADDE1;
+}
+
+/* 주요실적 */
+.projects {
+  padding: 112px 0 96px;
+}
+
+/* 분야 바로가기 (설계 · 컨설팅 · 해외사업) */
+.project-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.project-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 9999px;
+  background: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-ink);
+  transition: border-color 0.15s;
+}
+
+.project-jump a:hover {
+  border-color: var(--color-ink);
+}
+
+.project-jump .count {
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.project-group {
+  margin-bottom: 40px;
+}
+
+.project-group:last-child {
+  margin-bottom: 0;
+}
+
+.project-group h3 {
+  margin-bottom: 12px;
+  font-size: 18px;
+  line-height: 1.556;
+  font-weight: 700;
+}
+
+.project-list {
+  border-top: 1px solid var(--color-ink);
+}
+
+.project-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 16px;
+}
+
+.project-list .num {
+  min-width: 28px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-subtle);
+}
+
+.project-list .name {
+  flex: 1;
+}
+
+/* 연구개발 */
+.rnd {
+  padding: 104px 0;
+  background: var(--color-sand);
+}
+
+.rnd__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 56px;
+}
+
+.rnd__intro {
+  flex: 1 1 300px;
+}
+
+.rnd__intro h2 {
+  margin: 12px 0 20px;
+  font-size: 34px;
+  line-height: 1.375;
+  font-weight: 700;
+}
+
+.rnd__intro p:last-child {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-muted);
+}
+
+.rnd-list {
+  display: flex;
+  flex: 2 1 560px;
+  flex-direction: column;
+}
+
+.rnd-list li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid #DCDDD8;
+}
+
+.rnd-list .period {
+  min-width: 110px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--color-accent-ink);
+}
+
+.rnd-list .body {
+  flex: 1 1 320px;
+}
+
+.rnd-list .title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.rnd-list .agency {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--color-subtle);
+}
+
+/* 연혁 */
+.history {
+  padding: 96px 0;
+}
+
+.history__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.history__intro {
+  flex: 1 1 300px;
+}
+
+.history__intro h2 {
+  margin-top: 12px;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.history-years {
+  display: grid;
+  flex: 2 1 560px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+}
+
+.history-year {
+  padding-top: 20px;
+  border-top: 2px solid var(--color-ink);
+}
+
+/* 가장 최근 연도만 오렌지 선 */
+.history-year:last-child {
+  border-top-color: var(--color-accent);
+}
+
+.history-year .year {
+  margin-bottom: 14px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.history-year ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--color-ink-2);
+}
+
+/* 메인 하단 앱 개발 사업 안내 한 줄 */
+.app-banner {
+  border-top: 1px solid var(--color-line);
+}
+
+.app-banner__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-block: 40px;
+}
+
+.app-banner__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+}
+
+.app-banner__label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--color-subtle);
+}
+
+.app-banner__text p:last-child {
+  font-size: 17px;
+}
+
+/* ===== 6. 앱 개발 사업 목록 ===== */
+.page-hero {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.page-hero__inner {
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+.page-hero .eyebrow {
+  margin-top: 40px;
+}
+
+.page-hero h1 {
+  margin-top: 12px;
+  font-size: clamp(34px, 4.4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.page-hero__headline {
+  margin-top: 20px;
+  max-width: 680px;
+  font-size: 22px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.page-hero__lead {
+  margin-top: 16px;
+  max-width: 680px;
+  font-size: 17px;
+  line-height: 1.625;
+  color: var(--color-muted);
+}
+
+.app-list {
+  padding: 64px 0 96px;
+}
+
+.app-list__count {
+  margin-bottom: 32px;
+  font-size: 14px;
+  line-height: 1.43;
+  color: var(--color-subtle);
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 24px;
+}
+
+/* 앱 카드 — 카드 전체가 링크처럼 눌린다 */
+.app-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: #FFFFFF;
+  transition: box-shadow 0.15s;
+}
+
+.app-card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+/* 앱 화면 이미지가 없을 때 쓰는 브랜드 색 블록 (색은 HTML의 style 속성에서 앱마다 지정) */
+.app-card__cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+}
+
+.app-card__cover span {
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.app-card__cover-img {
+  height: 240px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.app-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+}
+
+.app-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app-card__tags li {
+  padding: 4px 8px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.333;
+  color: var(--color-ink-2);
+}
+
+.app-card h2 {
+  margin-top: 4px;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.app-card h2 a {
+  color: var(--color-ink);
+}
+
+/* 제목 링크의 누르는 영역을 카드 전체로 넓힘 */
+.app-card h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.app-card h2 a:hover {
+  color: var(--color-accent-ink);
+}
+
+.app-card__summary {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+.app-card__meta {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 6px 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #ECECE8;
+  font-size: 13px;
+}
+
+.app-card__meta dt {
+  color: var(--color-subtle);
+}
+
+/* ===== 7. 앱 상세 (apps/stin 등) =====
+ * 앱 자체 브랜드 색은 상세 페이지에서만 쓴다.
+ * 각 상세 페이지 <body>의 style 속성에서 아래 세 변수를 앱마다 지정한다.
+ *   --brand-ink : 포인트 글씨·테두리   --brand-surface : 옅은 배경   --brand-line : 카드 테두리
+ */
+.app-hero {
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-sand);
+}
+
+.app-hero__inner {
+  padding-top: 56px;
+  padding-bottom: 64px;
+}
+
+.app-hero__name {
+  margin-top: 40px;
+  font-size: 14px;
+  line-height: 1.43;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--brand-ink);
+}
+
+.app-hero h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(28px, 3.4vw, 36px);
+  font-weight: 700;
+}
+
+.app-hero__lead {
+  max-width: 760px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--color-muted);
+}
+
+.app-detail {
+  padding: 64px 0 96px;
+}
+
+.app-detail__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.app-detail__cover {
+  flex: 1 1 420px;
+  min-width: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.app-info {
+  display: grid;
+  flex: 1 1 380px;
+  grid-template-columns: 96px 1fr;
+  align-content: start;
+  border-top: 2px solid var(--color-ink);
+  font-size: 15px;
+}
+
+.app-info dt,
+.app-info dd {
+  padding: 16px 0;
+  border-bottom: 1px solid #DCDDD8;
+}
+
+.app-info dt {
+  color: var(--color-subtle);
+}
+
+.app-info .stores {
+  display: flex;
+  gap: 16px;
+}
+
+.app-info .stores a {
+  font-weight: 600;
+  color: var(--color-accent-ink);
+  text-decoration: underline;
+}
+
+.app-detail h2 {
+  margin: 64px 0 20px;
+  font-size: 20px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.app-detail h2.flow-title {
+  margin: 48px 0 16px;
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.feature-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--brand-line);
+  border-radius: 12px;
+  background: #FFFFFF;
+}
+
+.feature-list .title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.feature-list .text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-muted);
+}
+
+/* 사용 순서 (피부타입 선택 → … → 나만의 루틴 확인) */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.flow .step {
+  padding: 8px 16px;
+  border: 1px solid #DCDDD8;
+  border-radius: 9999px;
+  background: #FFFFFF;
+}
+
+/* 마지막 단계만 브랜드 색 */
+.flow .step--last {
+  border-color: var(--brand-ink);
+  background: var(--brand-surface);
+  color: var(--brand-ink);
+}
+
+.flow .arrow {
+  color: var(--color-subtle);
+}
+
+.app-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.625;
+  color: var(--color-muted);
+}
+
+.app-detail__back {
+  margin-top: 64px;
+}
