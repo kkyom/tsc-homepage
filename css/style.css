@@ -44,10 +44,6 @@
   --color-night-faint: #8A9097;  /* 푸터 저작권 글씨 */
   --color-header-bg: rgba(255, 255, 255, 0.95);
 
-  /* 히어로 그림 전용 */
-  --color-figure-frame: #D5D6D1;
-  --color-figure-ground: #F1F1EE;
-  --color-figure-dimension: #9A9C96;
 
   --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
 
@@ -396,29 +392,8 @@ section[id],
   margin-top: 40px;
 }
 
-.hero__art {
-  display: flex;
-  flex: 1 1 420px;
-  justify-content: center;
-  min-width: 0;
-}
 
-.hero__art svg {
-  width: 100%;
-  max-width: 520px;
-  height: auto;
-}
 
-/* 히어로 그림 (사면 단면 + 쏘일네일 보강) 색 */
-.hero-figure .frame { fill: var(--color-white); stroke: var(--color-figure-frame); }
-.hero-figure .ground { fill: var(--color-figure-ground); }
-.hero-figure .slope,
-.hero-figure .slip { fill: none; stroke: var(--color-ink); }
-.hero-figure .nails { stroke: var(--color-accent-bright); }
-.hero-figure .nail-heads { fill: var(--color-accent-bright); }
-.hero-figure .dimension { stroke: var(--color-figure-dimension); }
-.hero-figure .labels { font-family: var(--font-mono); fill: var(--color-muted); }
-.hero-figure .label-accent { fill: var(--color-accent-ink); }
 
 .button {
   display: inline-block;
