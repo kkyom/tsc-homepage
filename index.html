@@ -1,62 +1,383 @@
 <!doctype html>
 <html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>티에스씨 주식회사 | TSC Co.,Ltd</title>
-<meta name="description" content="티에스씨 주식회사(TSC Co.,Ltd) 공식 홈페이지">
-<style>
-  :root { --fg:#1a1a1a; --muted:#666; --line:#e5e5e5; --bg:#fff; --accent:#2b5cab; }
-  @media (prefers-color-scheme: dark) {
-    :root { --fg:#eee; --muted:#aaa; --line:#333; --bg:#121212; --accent:#7ea6ea; }
-  }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-    line-height:1.7; }
-  main { max-width:760px; margin:0 auto; padding:56px 16px 40px; }
-  h1 { font-size:2rem; margin:0; line-height:1.3; }
-  .en { color:var(--muted); }
-  h1 .en { display:block; font-size:1.1rem; font-weight:500; margin-top:4px; }
-  h2 { font-size:1.15rem; margin:48px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); }
-  p { margin:0 0 12px; }
-  .card { border:1px solid var(--line); border-radius:12px; padding:20px; margin-top:16px; }
-  .card h3 { margin:0 0 6px; color:var(--accent); font-size:1.05rem; }
-  dl { display:grid; grid-template-columns:max-content 1fr; gap:10px 20px; margin:0; }
-  dt { color:var(--muted); white-space:nowrap; }
-  dd { margin:0; word-break:keep-all; overflow-wrap:anywhere; }
-  @media (max-width:520px) { dl { grid-template-columns:1fr; gap:2px; } dd { margin-bottom:12px; } }
-  footer { margin-top:56px; color:var(--muted); font-size:.85rem; }
-</style>
-</head>
-<body>
-<main>
-  <h1>티에스씨 주식회사<span class="en">TSC Co.,Ltd</span></h1>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>티에스씨 주식회사 | TSC Co., Ltd.</title>
+    <meta name="description" content="티에스씨 주식회사(TSC Co., Ltd.) — 토목 설계, 기술 컨설팅, 전문 연구개발, 앱 개발" />
+    <link rel="canonical" href="https://tscompany.kr/" />
+    <link rel="icon" href="favicon.ico" sizes="48x48 32x32 16x16" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="티에스씨 주식회사" />
+    <meta property="og:image" content="https://tscompany.kr/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="티에스씨 주식회사 로고" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:title" content="티에스씨 주식회사 | TSC Co., Ltd." />
+    <meta property="og:description" content="티에스씨 주식회사(TSC Co., Ltd.) — 토목 설계, 기술 컨설팅, 전문 연구개발, 앱 개발" />
+    <meta property="og:url" content="https://tscompany.kr/" />
+    <meta property="og:locale" content="ko_KR" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">본문 바로가기</a>
 
-  <h2>회사 소개 <span class="en">About</span></h2>
-  <p>티에스씨 주식회사는 엔지니어링 서비스, 시스템 소프트웨어 개발 및 공급, 학술연구용역, 전자상거래 소매업을 영위하는 기업입니다.</p>
-  <p class="en">TSC Co.,Ltd provides engineering services, system software development and supply, academic research services, and e-commerce retail.</p>
+    <!-- ===== 공통 헤더: index.html, apps/index.html, apps/stin/index.html 3개 파일 모두 같이 수정 =====
+         (하위 폴더 파일은 링크 앞에 ../ 가 붙는 것만 다름) -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="index.html" class="site-header__logo" aria-label="티에스씨 주식회사 홈">
+          <img src="images/logo.png" alt="" width="649" height="462" />
+        </a>
+        <nav class="site-nav" aria-label="주 메뉴">
+          <ul>
+            <li><a href="#about">회사소개</a></li>
+            <li><a href="#business">사업분야</a></li>
+            <li><a href="#projects">주요실적</a></li>
+            <li><a href="#rnd">연구개발</a></li>
+            <!-- 구분선 뒤는 별도 사업(앱 개발) -->
+            <li class="divider" aria-hidden="true"></li>
+            <li><a href="apps/index.html">앱 개발</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <!-- ===== 공통 헤더 끝 ===== -->
 
-  <div class="card">
-    <h3>STIN</h3>
-    <p>피부 타입에 맞는 스킨케어 루틴을 추천하는 모바일 앱 서비스입니다.</p>
-    <p class="en">A mobile app that recommends skincare routines tailored to your skin type.</p>
-  </div>
+    <main id="main">
+      <!-- 히어로 -->
+      <section class="hero grid-bg">
+        <div class="container hero__inner">
+          <div class="hero__text">
+            <p class="eyebrow">TECHNICAL SERVICE &amp; CONSULTING</p>
+            <h1 class="hero__title">데이터로 검증하는<br />지반 · 구조 엔지니어링</h1>
+            <p class="hero__lead">
+              티에스씨㈜는 건설 융복합 분야의 정예 전문가 그룹으로서, 전문적이고 과학적인 분석을 통해 고객 맞춤형 솔루션을 제공합니다.
+            </p>
+            <div class="hero__buttons">
+              <a href="#business" class="button button--primary">사업분야 보기</a>
+              <a href="#projects" class="button button--secondary">주요실적</a>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <h2>사업자 정보 <span class="en">Company Information</span></h2>
-  <dl>
-    <dt>상호 <span class="en">Company</span></dt>
-    <dd>티에스씨 주식회사<br><span class="en">TSC Co.,Ltd</span></dd>
-    <dt>대표자 <span class="en">CEO</span></dt>
-    <dd>김승욱</dd>
-    <dt>사업자등록번호 <span class="en">Business Reg. No.</span></dt>
-    <dd>285-81-03757</dd>
-    <dt>주소 <span class="en">Address</span></dt>
-    <dd>경기도 광명시 일직로 43, 비동 12층 1208호(일직동, 지아이디씨)<br>
-        <span class="en">43, Iljik-ro, Gwangmyeong-si, Gyeonggi-do 14353, Korea</span></dd>
-  </dl>
+      <!-- 핵심 정보 (숫자 4칸) — 앞의 3칸은 누르면 해당 설명으로 이동 -->
+      <section id="about" class="highlights" aria-label="핵심 정보">
+        <div class="container">
+          <dl>
+            <div class="highlight--link">
+              <dt><a href="#business">핵심 사업분야<span class="arrow" aria-hidden="true"> →</span></a></dt>
+              <dd>4</dd>
+            </div>
+            <div class="highlight--link">
+              <dt><a href="#rnd">국가 R&amp;D 과제 수행<span class="arrow" aria-hidden="true"> →</span></a></dt>
+              <dd>6</dd>
+            </div>
+            <div class="highlight--link">
+              <dt><a href="#projects-overseas">해외 사업 참여<span class="arrow" aria-hidden="true"> →</span></a></dt>
+              <dd>5</dd>
+            </div>
+            <div>
+              <dt>전문 연구 인력</dt>
+              <dd>석 · 박사급</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
-  <footer>© 2026 TSC Co.,Ltd. All rights reserved.</footer>
-</main>
-</body>
+      <!-- 사업분야 (01–04: 엔지니어링 사업만. 앱 개발은 여기에 넣지 않음) -->
+      <section id="business" class="business">
+        <div class="container">
+          <p class="eyebrow">01 — BUSINESS</p>
+          <h2 class="section-title">사업분야</h2>
+          <div class="service-grid">
+            <article class="service-card">
+              <p class="service-card__no">01</p>
+              <h3>토목 설계</h3>
+              <p class="service-card__en">Civil Engineering Design</p>
+              <p class="service-card__summary">
+                터널, 도로, 수자원 구조물 등 사회기반시설(SOC) 전반을 스마트 설계로 구조적 안정성과 효율성을 극대화합니다.
+              </p>
+              <dl>
+                <div>
+                  <dt>주요 서비스</dt>
+                  <dd>터널, 도로, 수자원 구조물 등 사회기반시설(SOC) 전반의 설계</dd>
+                </div>
+                <div>
+                  <dt>특화 기술</dt>
+                  <dd>프로젝트별 특화된 전문가 투입을 기반으로 설계 오류 최소화 및 시공 효율성 제고</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="service-card">
+              <p class="service-card__no">02</p>
+              <h3>기술 컨설팅</h3>
+              <p class="service-card__en">Technical Consulting</p>
+              <p class="service-card__summary">
+                AutoCAD, MIDAS, Geo-Studio 등 첨단 분석 툴로 지반 조사 · 구조물 안전진단 등 현장 리스크를 진단하고 대안을 제시합니다.
+              </p>
+              <dl>
+                <div>
+                  <dt>주요 서비스</dt>
+                  <dd>지반 조사 및 정밀 분석, 구조물 안전진단 및 평가</dd>
+                </div>
+                <div>
+                  <dt>특화 기술</dt>
+                  <dd>시공 단계별 기술 자문 및 안정성 확보를 위한 기술 대책 수립</dd>
+                </div>
+                <div>
+                  <dt>핵심 역량</dt>
+                  <dd>AutoCAD, MIDAS, Geo-Studio 등 첨단 소프트웨어와 정밀 조사 장비를 활용한 데이터 기반 컨설팅</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="service-card">
+              <p class="service-card__no">03</p>
+              <h3>전문 연구개발</h3>
+              <p class="service-card__en">Research &amp; Development</p>
+              <p class="service-card__summary">
+                기후위기 대응 비상대처 시스템(EAP), 디지털 트윈 기반 재해관리 플랫폼 등 국가 R&amp;D 과제를 수행합니다.
+              </p>
+              <dl>
+                <div>
+                  <dt>연구분야</dt>
+                  <dd>전문 건설기술 발굴, 기후위기 대응 비상대처 시스템(EAP) 개발</dd>
+                </div>
+                <div>
+                  <dt>국가 R&amp;D 수행</dt>
+                  <dd>기후자산안전연구소를 통해 정부 부처(농림축산식품부 등) 연계 대형 국책 과제 수행</dd>
+                </div>
+                <div>
+                  <dt>디지털 전환</dt>
+                  <dd>AI 연구용 서버를 활용한 디지털 트윈 기반 재해관리 플랫폼 개발 및 융복합 기술 연구</dd>
+                </div>
+              </dl>
+            </article>
+
+            <article class="service-card">
+              <p class="service-card__no">04</p>
+              <h3>T/K · 기술제안 특화설계</h3>
+              <p class="service-card__en">Turn-key &amp; Technical Proposal</p>
+              <p class="service-card__summary">
+                터널 · 가시설, 토질 및 기초 · 지하수 분야의 고난도 수치해석으로 기술제안 경쟁력을 높입니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- T/K · 기술제안 특화설계 (어두운 띠) -->
+      <section class="turnkey">
+        <div class="container turnkey__inner">
+          <div class="turnkey__intro">
+            <p class="eyebrow eyebrow--dark">T/K · TECHNICAL PROPOSAL</p>
+            <h2>기술제안 특화설계</h2>
+            <p>
+              턴키 · 기술제안 입찰에서 차별화되는 해석 역량. 프로젝트별 특화 전문가를 투입하여 설계 오류를 최소화하고 시공 효율성을 높입니다.
+            </p>
+          </div>
+          <div class="turnkey__areas">
+            <div>
+              <h3>터널 · 가시설</h3>
+              <ul>
+                <li>터널 위험도 분석</li>
+                <li>터널 SSI 해석 및 인접구조물 안정성 검토</li>
+                <li>3차원 불연속체 해석</li>
+                <li>열차 진동영향 검토</li>
+                <li>가시설 굴착 및 내진 안정성 검토</li>
+                <li>근접시공 영향 검토</li>
+              </ul>
+            </div>
+            <div>
+              <h3>토질 및 기초 · 지하수</h3>
+              <ul>
+                <li>토석류 위험도 분석</li>
+                <li>액상화 위험도 평가 및 수치해석</li>
+                <li>연약지반 안정성 검토 수치해석</li>
+                <li>구조물 기초부 하중전이 검토</li>
+                <li>지하수 유동해석 및 오염원 분석</li>
+                <li>불연속체 지하수 영향분석</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 주요실적
+           실적 추가: 해당 분야 목록(<ol class="project-list">) 맨 아래에 <li> 한 줄을 복사해 붙이고
+           번호(num)와 이름(name)을 고친 뒤, 위쪽 바로가기 버튼의 개수(count)도 함께 고친다. -->
+      <section id="projects" class="projects">
+        <div class="container">
+          <p class="eyebrow">02 — PROJECTS</p>
+          <h2 class="section-title">주요실적</h2>
+
+          <nav class="project-jump" aria-label="실적 분야 바로가기">
+            <a href="#projects-design">설계 <span class="count">11</span></a>
+            <a href="#projects-consulting">컨설팅 <span class="count">12</span></a>
+            <a href="#projects-overseas">해외사업 <span class="count">5</span></a>
+          </nav>
+
+          <div id="projects-design" class="project-group">
+            <h3>설계</h3>
+            <ol class="project-list">
+              <li><span class="num">01</span><span class="name">산익지구 이설도로 비탈면 안정성 검토 및 보강 설계</span></li>
+              <li><span class="num">02</span><span class="name">송산근린공원 진입도로 변경 설계</span></li>
+              <li><span class="num">03</span><span class="name">화옹지구 자안습지 CCM 지반개량 용역</span></li>
+              <li><span class="num">04</span><span class="name">창오지구 지반개량 보강공사 변경 설계 용역</span></li>
+              <li><span class="num">05</span><span class="name">화동지구 여수로 보강공사 변경 설계 용역</span></li>
+              <li><span class="num">06</span><span class="name">영동 스마트팜 복합단지 안정성 검토</span></li>
+              <li><span class="num">07</span><span class="name">지석지구 배수개선사업 지반 안정성 검토</span></li>
+              <li><span class="num">08</span><span class="name">가리지구 여수로 및 그라우팅 변경 설계</span></li>
+              <li><span class="num">09</span><span class="name">여주 북내지구 농촌용수로개발사업 중 안정성 검토 용역</span></li>
+              <li><span class="num">10</span><span class="name">금천지구 댐 안정성 검토 용역</span></li>
+              <li><span class="num">11</span><span class="name">농업용수 실태조사 용역</span></li>
+            </ol>
+          </div>
+
+          <div id="projects-consulting" class="project-group">
+            <h3>컨설팅</h3>
+            <ol class="project-list">
+              <li><span class="num">01</span><span class="name">청라TG 진출연결로 확장공사 중 수치해석 용역</span></li>
+              <li><span class="num">02</span><span class="name">고양-덕은 교량하부 징검다리설치공사 중 수치해석 용역</span></li>
+              <li><span class="num">03</span><span class="name">포항 환호 근린공원 조성사업 산석옹벽 안정성 검토</span></li>
+              <li><span class="num">04</span><span class="name">초치항 어촌 뉴딜사업 중 초치항 내 신설물양장 안정성 검토</span></li>
+              <li><span class="num">05</span><span class="name">검암 플라시아 지장송전선로 지중화공사 지반안전성 적정성 검토</span></li>
+              <li><span class="num">06</span><span class="name">송도 서해그랑블 옹벽 안정성 검토 및 보강설계 용역</span></li>
+              <li><span class="num">07</span><span class="name">후평지구 급경사지 붕괴위험지역 터널 비탈면 안정성 검토</span></li>
+              <li><span class="num">08</span><span class="name">대구도남 공공주택지구 호국로 진출램프 보강토옹벽 하부 사면 안정성 검토</span></li>
+              <li><span class="num">09</span><span class="name">고양-은평 2공구 터널위험도 검토 용역</span></li>
+              <li><span class="num">10</span><span class="name">인천 신도지구 도로옹벽 보강공사 중 옹벽설계 용역</span></li>
+              <li><span class="num">11</span><span class="name">인천 중구 게이트볼장 옹벽 지반조사 용역</span></li>
+              <li><span class="num">12</span><span class="name">시화 MTV 키즈파크 액상화 검토 용역</span></li>
+            </ol>
+          </div>
+
+          <div id="projects-overseas" class="project-group">
+            <h3>해외사업</h3>
+            <ol class="project-list">
+              <li><span class="num">01</span><span class="name">까리안 다목적 댐 건설공사 도로사면 안정성 검토</span></li>
+              <li><span class="num">02</span><span class="name">SIMURP-A 댐안정성 평가 전문가 파견</span></li>
+              <li><span class="num">03</span><span class="name">라오스 ITTC 사업 1, 2차 전문가 파견</span></li>
+              <li><span class="num">04</span><span class="name">까리안 다목적 댐 건설공사 용출수 과다구간 대책 검토</span></li>
+              <li><span class="num">05</span><span class="name">세네갈 K-라이스벨트</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 연구개발 (국가 R&D 수행 실적, 최신순) -->
+      <section id="rnd" class="rnd">
+        <div class="container rnd__inner">
+          <div class="rnd__intro">
+            <p class="eyebrow">03 — R&amp;D</p>
+            <h2>기후위기 대응과<br />스마트 건설 기술</h2>
+            <p>
+              AI 연구용 서버를 활용한 디지털 트윈 기반 재해관리 플랫폼, 비상대처 시스템(EAP) 개발 등 정부 부처 연계 국책 과제를 수행합니다.
+            </p>
+          </div>
+          <ol class="rnd-list">
+            <li>
+              <span class="period">2025 – 2027</span>
+              <div class="body">
+                <p class="title">통합형 농업용저수지 모듈식 재해 모니터링 센서 및 디지털트윈 기반의 재해관리 플랫폼 개발</p>
+                <p class="agency">농림식품기술기획평가원</p>
+              </div>
+            </li>
+            <li>
+              <span class="period">2025 – 2026</span>
+              <div class="body">
+                <p class="title">새만금 방조제 지진 리스크 평가기술 개발</p>
+                <p class="agency">한국농어촌공사 농어촌연구원</p>
+              </div>
+            </li>
+            <li>
+              <span class="period">2024 – 2025</span>
+              <div class="body">
+                <p class="title">사고현장 요구조자의 이상음향-음성 탐지 시스템 기술 개발</p>
+                <p class="agency">행정안전부</p>
+              </div>
+            </li>
+            <li>
+              <span class="period">2022 – 2024</span>
+              <div class="body">
+                <p class="title">월류대비 농업용 저수지 긴급방류장치 및 시스템 개발</p>
+                <p class="agency">농림식품기술기획평가원</p>
+              </div>
+            </li>
+            <li>
+              <span class="period">2022 – 2024</span>
+              <div class="body">
+                <p class="title">이상기후대비 지자체 중소규모 노후 저수지 주민대피 예 · 경보 및 긴급방류 기술개발</p>
+                <p class="agency">행정안전부</p>
+              </div>
+            </li>
+            <li>
+              <span class="period">2018 – 2020</span>
+              <div class="body">
+                <p class="title">사물인터넷 기반 댐 · 저수지의 실시간 구조상태평가 및 재해 예측 시스템 개발</p>
+                <p class="agency">국토교통부</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 연혁
+           연도 추가: <div class="history-year"> 블록을 통째로 복사해 맨 아래에 붙인다.
+           맨 마지막 연도에 자동으로 오렌지 선이 그어진다. -->
+      <section id="history" class="history">
+        <div class="container history__inner">
+          <div class="history__intro">
+            <p class="eyebrow">04 — HISTORY</p>
+            <h2>연혁</h2>
+          </div>
+          <div class="history-years">
+            <div class="history-year">
+              <p class="year">2025</p>
+              <ul>
+                <li>티에스씨 주식회사 (TSC Co., Ltd.) 설립</li>
+                <li>전문연구사업자 신고 (주문연구 – 융합 연구개발업)</li>
+              </ul>
+            </div>
+            <div class="history-year">
+              <p class="year">2026</p>
+              <ul>
+                <li>기업부설연구소 신고</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== 공통 푸터: 3개 파일 모두 같이 수정 (맨 위 제목 문구만 페이지마다 다름) ===== -->
+    <footer id="contact" class="site-footer">
+      <div class="container">
+        <dl class="site-footer__info">
+          <dt class="company-name">티에스씨 주식회사</dt>
+          <dd>TSC Co., Ltd.</dd>
+          <dt>대표자</dt>
+          <dd>김승욱</dd>
+          <dt>사업자등록번호</dt>
+          <dd>285-81-03757</dd>
+          <dt>주소</dt>
+          <dd>경기도 광명시 일직로 43, 비동 12층 1208호(일직동, 지아이디씨)</dd>
+        </dl>
+        <p class="site-footer__copyright">© 2026 TSC Co., Ltd. All rights reserved.</p>
+      </div>
+    </footer>
+    <!-- ===== 공통 푸터 끝 ===== -->
+  </body>
 </html>
