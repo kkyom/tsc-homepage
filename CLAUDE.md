@@ -12,10 +12,13 @@
 
 ## 구조
 - `index.html` 메인(/) · `apps/index.html` 앱 목록(/apps/) · `apps/<slug>/index.html` 앱 상세(/apps/stin/)
-- `css/style.css` 하나. 디자인 토큰은 맨 위 `:root` 변수(`--color-*`, `--font-*`). 색 · 폰트는 변수 이름으로만 쓴다. 클래스는 의미 있는 이름(BEM 비슷하게 `block__part`, `block--variant`).
+- `css/style.css` 하나. 디자인 토큰은 맨 위 `:root` 변수(`--color-*`, `--font-*`, `--shadow-*`). 클래스는 의미 있는 이름(BEM 비슷하게 `block__part`, `block--variant`).
+- **색상 리터럴은 `:root`와 `.brand-*` 정의 안에만 둔다.** 나머지 CSS · HTML(인라인 SVG 포함)은 `var(--…)`나 클래스로만 색을 쓴다. 새 색은 `:root`에 의미 있는 이름으로 추가한다. 유일한 예외는 `<meta name="theme-color">`(CSS 변수를 못 씀).
+- 히어로 SVG는 요소에 class를 달고 색을 CSS(`.hero-figure …`)에서 칠한다. SVG 속성(`fill="…"`)에 색을 쓰지 않는다.
+- 글자 크기 · 간격 · 모서리는 토큰화하지 않는다(대부분 한 곳에서만 쓰여, 그 자리에 숫자가 보이는 편이 비개발자에게 찾기 쉬움).
 - 헤더 · 푸터는 세 파일에 복사되어 있다(`<!-- ===== 공통 헤더/푸터` 주석). 고칠 때 세 파일 모두 같이 고친다. 푸터 제목 문구만 페이지마다 다르다.
 - 콘텐츠(실적 · 연혁 · R&D · 앱)는 HTML에 직접 들어 있다. 개수 표시(실적 분야 버튼의 count, "서비스 N개", 메인 핵심 숫자)는 목록과 함께 손으로 맞춘다.
-- 앱 상세 페이지의 브랜드 색은 `<body style="--brand-ink; --brand-surface; --brand-line">`로 지정하고 CSS에서 변수로 쓴다.
+- 앱 브랜드 색은 `css/style.css`의 `.brand-<slug>` 클래스(`--brand-ink`, `--brand-surface`, `--brand-line`)에 한 번만 정의하고, 상세 페이지 `<body>`와 앱 목록 카드 `<article>`에 그 클래스를 붙인다.
 - 이미지: `images/logo.png`, 루트에 `favicon.ico` · `apple-touch-icon.png` · `og-image.png` · `CNAME`(tscompany.kr).
 
 ## 링크 · 경로 규칙

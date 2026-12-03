@@ -75,12 +75,13 @@
 
           <!-- 앱 카드 목록
                앱 추가: <article class="app-card"> … </article> 블록을 통째로 복사해 아래에 붙이고
-               이름·설명·링크(stin/index.html → 새폴더/index.html)·색을 바꾼다. -->
+               이름·설명·링크(stin/index.html → 새폴더/index.html)와 brand-stin 클래스를 바꾼다. -->
           <div class="app-grid">
-            <article class="app-card">
+            <!-- brand-stin: 앱 브랜드 색 (css/style.css의 .brand-stin에서 정함) -->
+            <article class="app-card brand-stin">
               <!-- 앱 화면 이미지가 생기면 아래 div를 다음 한 줄로 바꾼다:
                    <img class="app-card__cover-img" src="../images/apps/stin.png" alt="STIN 앱 화면" loading="lazy" /> -->
-              <div class="app-card__cover" style="background: #FAEEF4; color: #9C1F6B" aria-hidden="true">
+              <div class="app-card__cover" aria-hidden="true">
                 <span>STIN</span>
               </div>
               <div class="app-card__body">

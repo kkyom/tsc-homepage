@@ -80,14 +80,22 @@ GitHub 웹사이트에서 파일을 열고 연필 아이콘(Edit)으로 직접 �
 
 예: 새 앱 이름이 "ABC"라면
 
-1. `apps/stin` 폴더를 통째로 복사해 `apps/abc` 폴더를 만듭니다.
-2. `apps/abc/index.html`을 열어 내용을 바꿉니다.
+1. `css/style.css`에서 `.brand-stin { … }` 덩어리를 찾아 바로 아래에 복사해 붙이고, 이름을 `.brand-abc`로, 색 3가지를 새 앱의 브랜드 색으로 바꿉니다.
+   ```css
+   .brand-abc {
+     --brand-ink: #……;      /* 포인트 글씨 · 테두리 */
+     --brand-surface: #……;  /* 옅은 배경 */
+     --brand-line: #……;     /* 카드 테두리 */
+   }
+   ```
+2. `apps/stin` 폴더를 통째로 복사해 `apps/abc` 폴더를 만듭니다.
+3. `apps/abc/index.html`을 열어 내용을 바꿉니다.
    - `<head>` 안: `<title>`, `description`, `canonical`, `og:title`, `og:description`, `og:url` (주소는 `https://tscompany.kr/apps/abc/`)
-   - `<body style="--brand-ink: …">`: 앱의 브랜드 색 3가지 (포인트 글씨 · 옅은 배경 · 카드 테두리)
+   - `<body class="brand-stin">` → `<body class="brand-abc">`
    - 본문의 앱 이름 · 설명 · 특징 · 사용 순서
-3. `apps/index.html`을 열어 `<article class="app-card"> … </article>` 덩어리를 복사해 바로 아래에 붙이고
-   이름 · 설명 · 색 · 링크(`stin/index.html` → `abc/index.html`)를 고칩니다.
-4. 같은 파일의 "서비스 1개" 개수를 고칩니다.
+4. `apps/index.html`을 열어 `<article class="app-card brand-stin"> … </article>` 덩어리를 복사해 바로 아래에 붙이고
+   `brand-stin` → `brand-abc`, 이름 · 설명 · 링크(`stin/index.html` → `abc/index.html`)를 고칩니다.
+5. 같은 파일의 "서비스 1개" 개수를 고칩니다.
 
 > 앱 개발은 엔지니어링과 **별도 사업**입니다. 메인 페이지의 사업분야(01–04)에는 넣지 않습니다.
 
@@ -107,6 +115,9 @@ GitHub 웹사이트에서 파일을 열고 연필 아이콘(Edit)으로 직접 �
 ### 색 · 글꼴 바꾸기
 
 `css/style.css` 맨 위 `:root { … }` 안의 색 값만 바꾸면 모든 페이지에 적용됩니다.
+색은 모두 여기에 이름(예: `--color-line-soft`)을 붙여 모아 두었고, 나머지 CSS와 HTML에는 색 값(`#……`)을 직접 쓰지 않습니다. 새 색이 필요하면 `:root`에 이름을 붙여 추가한 뒤 `var(--이름)`으로 씁니다.
+(예외: 앱 브랜드 색은 `.brand-앱이름`, HTML `<head>`의 `theme-color`는 직접 값.)
+
 오렌지는 용도별로 4가지로 나뉘어 있으니(파일 맨 위 설명 참고), 글씨에는 `--color-accent-ink`를 써야 읽기 쉬운 대비가 유지됩니다.
 
 ## 링크 작성 규칙
