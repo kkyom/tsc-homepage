@@ -233,7 +233,7 @@ section[id],
 }
 
 .site-header__logo img {
-  height: 44px;
+  height: 56px;
   width: auto;
 }
 
@@ -428,22 +428,58 @@ section[id],
   border-bottom: 1px solid var(--color-line);
 }
 
+/* 칸 배치: 모바일 1열 → 640px 이상 2열 → 1024px 이상 4열.
+   각 줄의 첫 칸은 왼쪽 여백을 0으로 두어 글자가 위 · 아래 내용과 같은 선에서 시작하게 한다. */
+/* [1열] 640px 미만(모바일): 칸을 세로로 하나씩 쌓음 */
 .highlights dl {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: 1fr;
   gap: 1px;
   background: var(--color-line);
 }
 
+/* [1열] 한 줄에 칸이 하나뿐이라 모든 칸의 왼쪽 여백 0 */
 .highlights dl > div {
   display: flex;
   flex-direction: column-reverse; /* 숫자(dd)를 위, 설명(dt)을 아래에 */
-  padding: 36px 24px;
+  padding: 32px 0;
   background: var(--color-white);
 }
 
-.highlights dl > div:first-child {
-  padding-left: 0;
+/* [2열] 640px 이상 ~ 1023px */
+@media (min-width: 640px) {
+  /* 같은 너비의 칸 2개씩 한 줄 */
+  .highlights dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 칸 안쪽 여백을 데스크톱 크기로 */
+  .highlights dl > div {
+    padding: 36px 24px;
+  }
+
+  /* 줄의 첫 칸(1 · 3번째)은 왼쪽 여백 0 */
+  .highlights dl > div:nth-child(odd) {
+    padding-left: 0;
+  }
+}
+
+/* [4열] 1024px 이상: 네 칸을 한 줄에 */
+@media (min-width: 1024px) {
+  /* 같은 너비의 칸 4개를 한 줄에 */
+  .highlights dl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* 2열에서 0으로 뺐던 3번째 칸 왼쪽 여백을 되돌림 */
+  .highlights dl > div:nth-child(odd) {
+    padding-left: 24px;
+  }
+
+  /* 줄의 첫 칸(1번째)만 왼쪽 여백 0 */
+  .highlights dl > div:first-child {
+    padding-left: 0;
+  }
 }
 
 .highlights dt {
