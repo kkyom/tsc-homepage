@@ -12,11 +12,13 @@ apps/index.html         앱 개발 사업 목록 페이지
 apps/stin/index.html    STIN 앱 소개 페이지
 css/style.css           모든 페이지의 디자인(색 · 글꼴 · 간격)
 images/logo.png         로고
-favicon.ico             브라우저 탭 아이콘
-apple-touch-icon.png    아이폰 홈 화면 아이콘
-og-image.png            카카오톡 · 문자 등으로 링크를 보낼 때 뜨는 미리보기 그림
+images/og-image.png     카카오톡 · 문자 등으로 링크를 보낼 때 뜨는 미리보기 그림
+favicon.ico             브라우저 탭 아이콘 (맨 바깥 폴더에 그대로 두기)
+apple-touch-icon.png    아이폰 홈 화면 아이콘 (맨 바깥 폴더에 그대로 두기)
 README.md               이 안내 문서 (서버에 올리지 않아도 됨)
 ```
+
+> 새 그림은 `images/` 폴더에 넣습니다. 단, `favicon.ico`와 `apple-touch-icon.png`는 일부 브라우저가 맨 바깥 폴더에서 바로 찾기 때문에 옮기지 않습니다.
 
 ## 미리보기
 
@@ -110,7 +112,7 @@ README.md               이 안내 문서 (서버에 올리지 않아도 됨)
 2. **아래 세 파일도 새 로고로 다시 만들어야 합니다.** 그렇지 않으면 브라우저 탭 · 링크 미리보기에 옛 로고가 남습니다.
    - `favicon.ico` — 로고의 아이콘 부분만, 48×48 (온라인 "favicon generator"로 만들 수 있음)
    - `apple-touch-icon.png` — 로고의 아이콘 부분만, 180×180
-   - `og-image.png` — 로고 전체, 1200×630, 흰 배경
+   - `images/og-image.png` — 로고 전체, 1200×630, 흰 배경
 3. 새 로고의 가로 · 세로 크기가 다르면 세 HTML 파일의 `<img src="…logo.png" … width="649" height="462">` 숫자도 새 크기로 고칩니다.
 
 > 카카오톡 등은 링크 미리보기를 한동안 저장해 두므로, og-image를 바꿔도 바로 안 바뀔 수 있습니다.
