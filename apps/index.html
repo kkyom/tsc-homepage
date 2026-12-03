@@ -31,8 +31,7 @@
   <body>
     <a href="#main" class="skip-link">본문 바로가기</a>
 
-    <!-- ===== 공통 헤더: index.html, apps/index.html, apps/stin/index.html 3개 파일 모두 같이 수정 =====
-         (이 파일은 apps 폴더 안에 있어서 링크 앞에 ../ 가 붙음) -->
+    <!-- ===== 공통 헤더: 5개 파일 모두 같이 수정 (index.html, apps/index.html, apps/stin/ 3개) ===== -->
     <header class="site-header">
       <div class="container site-header__inner">
         <a href="../index.html" class="site-header__logo" aria-label="티에스씨 주식회사 홈">
@@ -61,9 +60,8 @@
           </nav>
           <p class="eyebrow">APP DEVELOPMENT</p>
           <h1>앱 개발 사업</h1>
-          <p class="page-hero__headline">생활 속 불편에서 출발해, 직접 기획하고 운영하는 앱 서비스를 만듭니다.</p>
           <p class="page-hero__lead">
-            티에스씨㈜의 앱 개발 사업은 아이디어 기획부터 디자인, 개발, 출시와 운영까지 앱 서비스의 전 과정을 직접 수행합니다.
+            생활 속 불편에서 출발해, 기획하고 운영하는 앱 서비스를 만듭니다.
           </p>
         </div>
       </section>
@@ -77,7 +75,7 @@
                앱 추가: <article class="app-card"> … </article> 블록을 통째로 복사해 아래에 붙이고
                이름·설명·링크(stin/index.html → 새폴더/index.html)와 brand-stin 클래스를 바꾼다. -->
           <div class="app-grid">
-            <!-- brand-stin: 앱 브랜드 색 (css/style.css의 .brand-stin에서 정함) -->
+            <!-- brand-stin: 앱 브랜드 색 (css/style.css의 .brand-stin) -->
             <article class="app-card brand-stin">
               <!-- 앱 화면 이미지가 생기면 아래 div를 다음 한 줄로 바꾼다:
                    <img class="app-card__cover-img" src="../images/apps/stin.png" alt="STIN 앱 화면" loading="lazy" /> -->
@@ -104,11 +102,9 @@
       </section>
     </main>
 
-    <!-- ===== 공통 푸터: 3개 파일 모두 같이 수정 (맨 위 제목 문구만 페이지마다 다름) =====
-         전화·이메일이 정해지면 주소 아래에 <dt>전화</dt><dd>…</dd> 형식으로 추가 -->
+    <!-- ===== 공통 푸터: 5개 파일 모두 같이 수정 (모든 페이지 똑같음) ===== -->
     <footer id="contact" class="site-footer">
       <div class="container">
-        <h2 class="site-footer__title">만들고 싶은 서비스가 있다면,<br />기획 단계부터 함께합니다.</h2>
         <dl class="site-footer__info">
           <dt class="company-name">티에스씨 주식회사</dt>
           <dd>TSC Co., Ltd.</dd>
@@ -118,6 +114,8 @@
           <dd>285-81-03757</dd>
           <dt>주소</dt>
           <dd>경기도 광명시 일직로 43, 비동 12층 1208호(일직동, 지아이디씨)</dd>
+          <dt>전화</dt>
+          <dd>02-2138-1240</dd>
         </dl>
         <p class="site-footer__copyright">© 2026 TSC Co., Ltd. All rights reserved.</p>
       </div>

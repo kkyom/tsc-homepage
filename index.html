@@ -31,8 +31,7 @@
   <body>
     <a href="#main" class="skip-link">본문 바로가기</a>
 
-    <!-- ===== 공통 헤더: index.html, apps/index.html, apps/stin/index.html 3개 파일 모두 같이 수정 =====
-         (하위 폴더 파일은 링크 앞에 ../ 가 붙는 것만 다름) -->
+    <!-- ===== 공통 헤더: 5개 파일 모두 같이 수정 (index.html, apps/index.html, apps/stin/ 3개) ===== -->
     <header class="site-header">
       <div class="container site-header__inner">
         <a href="index.html" class="site-header__logo" aria-label="티에스씨 주식회사 홈">
@@ -55,47 +54,54 @@
 
     <main id="main">
       <!-- 히어로 -->
-      <section class="hero grid-bg">
+      <section id="about" class="hero grid-bg">
         <div class="container hero__inner">
           <div class="hero__text">
-            <p class="eyebrow">TECHNICAL SERVICE &amp; CONSULTING</p>
             <h1 class="hero__title">데이터로 검증하는<br />지반 · 구조 엔지니어링</h1>
             <p class="hero__lead">
               티에스씨㈜는 건설 융복합 분야의 정예 전문가 그룹으로서, 전문적이고 과학적인 분석을 통해 고객 맞춤형 솔루션을 제공합니다.
             </p>
-            <div class="hero__buttons">
-              <a href="#business" class="button button--primary">사업분야 보기</a>
-              <a href="#projects" class="button button--secondary">주요실적</a>
-            </div>
           </div>
+
+          <!-- 로고 크게 (장식용, 1024px 이상에서만 보임). 헤더와 같은 images/logo.png -->
+          <img class="hero__mark" src="images/logo.png" alt="" width="649" height="462" />
         </div>
       </section>
 
-      <!-- 핵심 정보 (숫자 4칸) — 앞의 3칸은 누르면 해당 설명으로 이동 -->
-      <section id="about" class="highlights" aria-label="핵심 정보">
+      <!-- 바로가기 버튼 4칸 — 누르면 해당 섹션으로 이동.
+           칸 번호(01–04)는 이동할 섹션 소제목의 번호와 똑같이 맞춘다. -->
+      <nav class="quick-nav" aria-label="섹션 바로가기">
         <div class="container">
-          <dl>
-            <div class="highlight--link">
-              <dt><a href="#business">핵심 사업분야<span class="arrow" aria-hidden="true"> →</span></a></dt>
-              <dd>4</dd>
-            </div>
-            <div class="highlight--link">
-              <dt><a href="#rnd">국가 R&amp;D 과제 수행<span class="arrow" aria-hidden="true"> →</span></a></dt>
-              <dd>6</dd>
-            </div>
-            <div class="highlight--link">
-              <dt><a href="#projects-overseas">해외 사업 참여<span class="arrow" aria-hidden="true"> →</span></a></dt>
-              <dd>5</dd>
-            </div>
-            <div>
-              <dt>전문 연구 인력</dt>
-              <dd>석 · 박사급</dd>
-            </div>
-          </dl>
+          <ul class="quick-nav__list">
+            <li>
+              <a class="quick-nav__item" href="#business">
+                <span class="quick-nav__no">01</span>
+                <span class="quick-nav__label">사업분야<span class="quick-nav__arrow" aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="quick-nav__item" href="#projects">
+                <span class="quick-nav__no">02</span>
+                <span class="quick-nav__label">주요실적<span class="quick-nav__arrow" aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="quick-nav__item" href="#rnd">
+                <span class="quick-nav__no">03</span>
+                <span class="quick-nav__label">연구개발<span class="quick-nav__arrow" aria-hidden="true">→</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="quick-nav__item" href="#history">
+                <span class="quick-nav__no">04</span>
+                <span class="quick-nav__label">연혁<span class="quick-nav__arrow" aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          </ul>
         </div>
-      </section>
+      </nav>
 
-      <!-- 사업분야 (01–04: 엔지니어링 사업만. 앱 개발은 여기에 넣지 않음) -->
+      <!-- 사업분야 -->
       <section id="business" class="business">
         <div class="container">
           <p class="eyebrow">01 — BUSINESS</p>
@@ -362,7 +368,7 @@
       </section>
     </main>
 
-    <!-- ===== 공통 푸터: 3개 파일 모두 같이 수정 (맨 위 제목 문구만 페이지마다 다름) ===== -->
+    <!-- ===== 공통 푸터: 5개 파일 모두 같이 수정 (모든 페이지 똑같음) ===== -->
     <footer id="contact" class="site-footer">
       <div class="container">
         <dl class="site-footer__info">
@@ -374,6 +380,8 @@
           <dd>285-81-03757</dd>
           <dt>주소</dt>
           <dd>경기도 광명시 일직로 43, 비동 12층 1208호(일직동, 지아이디씨)</dd>
+          <dt>전화</dt>
+          <dd>02-2138-1240</dd>
         </dl>
         <p class="site-footer__copyright">© 2026 TSC Co., Ltd. All rights reserved.</p>
       </div>

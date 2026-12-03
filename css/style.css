@@ -4,13 +4,12 @@
  * 순서
  *   1. 디자인 토큰(색·폰트)       5. 메인 페이지 섹션
  *   2. 기본값                     6. 앱 개발 사업 목록
- *   3. 공통 부품                   7. 앱 상세(STIN)
+ *   3. 공통 부품                   7. 앱 상세 · 고객지원(STIN)
  *   4. 헤더 · 푸터
  *
  * 색은 아래 변수 이름으로만 쓴다. 로고 오렌지는 용도별로 나눠 쓴다.
  *   --color-accent        : 버튼 배경 등 큰 면 (흰 글씨와 대비 확보)
  *   --color-accent-ink    : 작은 글씨·링크 (흰 배경 대비 4.5:1 이상)
- *   --color-accent-bright : 일러스트·그래픽 전용 (글씨에 쓰지 않음)
  *   --color-accent-soft   : 어두운 배경 위 글씨
  */
 
@@ -28,12 +27,10 @@
   --color-paper: #FAFAF8;
   --color-sand: #F6F6F3;
   --color-night: #16191C;
-  --color-night-line: #2E3338;
   --color-night-text: #C9CCD1;
 
   --color-accent: #C2461A;
   --color-accent-ink: #B83E14;
-  --color-accent-bright: #E8552B;
   --color-accent-soft: #F08A63;
 
   --color-white: #FFFFFF;
@@ -43,7 +40,6 @@
   --color-on-ink-text: #DADDE1;  /* 어두운(ink) 띠 위의 목록 글씨 */
   --color-night-faint: #8A9097;  /* 푸터 저작권 글씨 */
   --color-header-bg: rgba(255, 255, 255, 0.95);
-
 
   --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
 
@@ -104,6 +100,24 @@ img, svg {
 section[id],
 .project-group[id] {
   scroll-margin-top: 88px;
+}
+
+/* 위쪽 여백(padding)이 큰 섹션은 그 여백이 이미 헤더 높이를 덮으므로 덜 띄운다.
+   메뉴로 이동했을 때 제목 위 빈 공간이 30~50px 정도만 남게 맞춘 값 */
+section.business,
+section.projects,
+section.rnd,
+section.history {
+  scroll-margin-top: -18px; /* 모바일: 붙어 있는 메뉴 줄(약 46px)을 빼고도 위 여백이 30~50px 남게 */
+}
+
+@media (min-width: 768px) {
+  section.business,
+  section.projects,
+  section.rnd,
+  section.history {
+    scroll-margin-top: 16px; /* 768px 이상: 고정 헤더(약 81px)만큼은 남김 */
+  }
 }
 
 /* ===== 3. 공통 부품 ===== */
@@ -209,8 +223,11 @@ section[id],
 
 /* ===== 4. 헤더 · 푸터 ===== */
 
-/* 모바일: 메뉴는 한 줄 가로 스크롤, 헤더 고정 없음 / 768px 이상: 한 줄 배치 + 상단 고정 */
+/* 모바일: 로고 줄은 스크롤되어 올라가고 메뉴 줄(한 줄 가로 스크롤)만 상단에 붙음
+   768px 이상: 로고와 메뉴를 한 줄에 놓고 헤더 전체를 상단 고정 */
 .site-header {
+  position: sticky;
+  top: -68px; /* 로고 줄 높이 = 위 여백 12px + 로고 56px. 로고 크기를 바꾸면 같이 고친다 */
   z-index: 40;
   border-bottom: 1px solid var(--color-line);
   background: var(--color-header-bg);
@@ -252,8 +269,9 @@ section[id],
 .site-nav ul {
   display: flex;
   align-items: center;
-  column-gap: 20px;
-  font-size: 15px;
+  column-gap: 14px; /* 360px 폭까지 메뉴가 한 줄에 다 들어가는 값 */
+  width: max-content; /* 더 좁아져 스크롤될 때도 오른쪽 끝 여백이 남게 */
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -302,28 +320,20 @@ section[id],
 
   .site-nav ul {
     column-gap: 28px;
+    font-size: 15px;
   }
 }
 
 .site-footer {
-  padding: 72px 0 40px;
+  padding: 48px 0 40px;
   background: var(--color-night);
   color: var(--color-night-text);
 }
 
-.site-footer__title {
-  padding-bottom: 48px;
-  border-bottom: 1px solid var(--color-night-line);
-  font-size: 30px;
-  line-height: 1.375;
-  font-weight: 700;
-  color: var(--color-white);
-}
-
 .site-footer__info {
   display: grid;
-  gap: 8px 40px;
-  margin-top: 32px;
+  grid-template-columns: auto 1fr; /* 모바일에서도 항목 이름 | 값 두 열 */
+  gap: 8px 20px;
   font-size: 14px;
   line-height: 1.43;
 }
@@ -335,7 +345,7 @@ section[id],
 
 @media (min-width: 640px) {
   .site-footer__info {
-    grid-template-columns: auto 1fr;
+    column-gap: 40px;
   }
 }
 
@@ -366,8 +376,20 @@ section[id],
   min-width: 0;
 }
 
-.hero__text .eyebrow {
-  margin-bottom: 20px;
+/* 히어로 오른쪽 큰 로고 (장식). 화면이 좁으면 글과 겹쳐 보이므로 1024px 이상에서만.
+   logo.png 원본이 가로 649px라 400px보다 키우면 레티나 화면에서 흐려진다. */
+.hero__mark {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .hero__mark {
+    display: block;
+    flex: 0 0 auto;
+    width: 400px;
+    height: auto;
+    margin-left: auto;
+  }
 }
 
 .hero__title {
@@ -380,146 +402,94 @@ section[id],
 .hero__lead {
   margin-top: 28px;
   max-width: 560px;
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.75;
   color: var(--color-muted);
 }
 
-.hero__buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 40px;
+/* 바로가기 버튼 4칸 (히어로 바로 아래) — 누르면 해당 섹션으로 이동.
+   사업분야 카드처럼 테두리 있는 칸으로 만들어 버튼으로 보이게 한다.
+   칸 배치: 1024px 미만 2열 → 1024px 이상 4열 */
+.quick-nav {
+  padding-top: 48px;
 }
 
-
-
-
-.button {
-  display: inline-block;
-  border-radius: 4px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.button--primary {
-  padding: 15px 26px;
-  background: var(--color-accent);
-  color: var(--color-white);
-}
-
-.button--primary:hover {
-  background: var(--color-accent-ink);
-}
-
-.button--secondary {
-  padding: 14px 24px;
-  border: 1px solid var(--color-line-strong);
-  background: var(--color-white);
-  color: var(--color-ink);
-}
-
-.button--secondary:hover {
-  border-color: var(--color-ink);
-}
-
-/* 핵심 정보 숫자 4칸 */
-.highlights {
-  border-bottom: 1px solid var(--color-line);
-}
-
-/* 칸 배치: 모바일 1열 → 640px 이상 2열 → 1024px 이상 4열.
-   각 줄의 첫 칸은 왼쪽 여백을 0으로 두어 글자가 위 · 아래 내용과 같은 선에서 시작하게 한다. */
-/* [1열] 640px 미만(모바일): 칸을 세로로 하나씩 쌓음 */
-.highlights dl {
+.quick-nav__list {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1px;
+  border: 1px solid var(--color-line);
   background: var(--color-line);
 }
 
-/* [1열] 한 줄에 칸이 하나뿐이라 모든 칸의 왼쪽 여백 0 */
-.highlights dl > div {
+/* 칸 하나 = 링크 하나 (칸 전체를 누를 수 있음) */
+.quick-nav__item {
   display: flex;
-  flex-direction: column-reverse; /* 숫자(dd)를 위, 설명(dt)을 아래에 */
-  padding: 32px 0;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 20px 18px;
   background: var(--color-white);
+  transition: background-color 0.15s;
 }
 
-/* [2열] 640px 이상 ~ 1023px */
-@media (min-width: 640px) {
-  /* 같은 너비의 칸 2개씩 한 줄 */
-  .highlights dl {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* 칸 안쪽 여백을 데스크톱 크기로 */
-  .highlights dl > div {
-    padding: 36px 24px;
-  }
-
-  /* 줄의 첫 칸(1 · 3번째)은 왼쪽 여백 0 */
-  .highlights dl > div:nth-child(odd) {
-    padding-left: 0;
-  }
-}
-
-/* [4열] 1024px 이상: 네 칸을 한 줄에 */
-@media (min-width: 1024px) {
-  /* 같은 너비의 칸 4개를 한 줄에 */
-  .highlights dl {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  /* 2열에서 0으로 뺐던 3번째 칸 왼쪽 여백을 되돌림 */
-  .highlights dl > div:nth-child(odd) {
-    padding-left: 24px;
-  }
-
-  /* 줄의 첫 칸(1번째)만 왼쪽 여백 0 */
-  .highlights dl > div:first-child {
-    padding-left: 0;
-  }
-}
-
-.highlights dt {
-  margin-top: 6px;
-  font-size: 15px;
-  color: var(--color-muted);
-}
-
-/* 누르면 해당 섹션으로 이동하는 칸: 글자 링크의 누르는 영역을 칸 전체로 넓힘 */
-.highlight--link {
-  position: relative;
-}
-
-.highlight--link a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.highlight--link .arrow {
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-.highlight--link:hover dd,
-.highlight--link:hover dt,
-.highlight--link:focus-within dd,
-.highlight--link:focus-within dt {
+/* 칸 맨 위 번호 (사업분야 카드 번호와 같은 모양) */
+.quick-nav__no {
+  font-family: var(--font-mono);
+  font-size: 14px;
   color: var(--color-accent-ink);
 }
 
-.highlight--link:hover .arrow,
-.highlight--link:focus-within .arrow {
-  opacity: 1;
+/* 섹션 이름 + → (→는 늘 보이게 해서 누를 수 있는 칸임을 알림) */
+.quick-nav__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
 }
 
-.highlights dd {
-  font-size: 40px;
-  line-height: 1.25;
-  font-weight: 700;
+.quick-nav__arrow {
+  color: var(--color-subtle);
+  transition: transform 0.15s;
+}
+
+.quick-nav__item:hover {
+  background: var(--color-paper);
+}
+
+.quick-nav__item:hover .quick-nav__label,
+.quick-nav__item:hover .quick-nav__arrow {
+  color: var(--color-accent-ink);
+}
+
+.quick-nav__item:hover .quick-nav__arrow {
+  transform: translateX(4px);
+}
+
+@media (min-width: 640px) {
+  .quick-nav {
+    padding-top: 56px;
+  }
+
+  .quick-nav__item {
+    padding: 28px 28px 30px;
+  }
+
+  .quick-nav__no {
+    font-size: 16px;
+  }
+
+  .quick-nav__label {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .quick-nav__list {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 /* 사업분야 카드 */
@@ -545,13 +515,13 @@ section[id],
 
 .service-card__no {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.43;
   color: var(--color-accent-ink);
 }
 
 .service-card h3 {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
 }
 
@@ -563,7 +533,7 @@ section[id],
 
 .service-card__summary {
   margin-top: 8px;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.7;
   color: var(--color-ink-2);
 }
@@ -575,7 +545,7 @@ section[id],
   margin-top: 8px;
   padding-top: 16px;
   border-top: 1px solid var(--color-line);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.625;
 }
 
@@ -834,38 +804,6 @@ section[id],
   color: var(--color-ink-2);
 }
 
-/* 메인 하단 앱 개발 사업 안내 한 줄 */
-.app-banner {
-  border-top: 1px solid var(--color-line);
-}
-
-.app-banner__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px 32px;
-  padding-block: 40px;
-}
-
-.app-banner__text {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 20px;
-}
-
-.app-banner__label {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  color: var(--color-subtle);
-}
-
-.app-banner__text p:last-child {
-  font-size: 17px;
-}
-
 /* ===== 6. 앱 개발 사업 목록 ===== */
 .page-hero {
   border-bottom: 1px solid var(--color-line);
@@ -887,18 +825,10 @@ section[id],
   letter-spacing: -0.025em;
 }
 
-.page-hero__headline {
-  margin-top: 20px;
-  max-width: 680px;
-  font-size: 22px;
-  line-height: 1.5;
-  font-weight: 600;
-}
-
 .page-hero__lead {
   margin-top: 16px;
   max-width: 680px;
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1.625;
   color: var(--color-muted);
 }
@@ -949,7 +879,7 @@ section[id],
 .app-card__cover span {
   font-size: 30px;
   line-height: 1.2;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
 }
 
@@ -978,14 +908,14 @@ section[id],
   border: 1px solid var(--color-line-strong);
   border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.333;
   color: var(--color-ink-2);
 }
 
 .app-card h2 {
   margin-top: 4px;
-  font-size: 20px;
+  font-size: 24px;
   line-height: 1.4;
   font-weight: 700;
 }
@@ -1006,7 +936,7 @@ section[id],
 }
 
 .app-card__summary {
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.65;
   color: var(--color-muted);
 }
@@ -1018,14 +948,14 @@ section[id],
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--color-line-faint);
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .app-card__meta dt {
   color: var(--color-subtle);
 }
 
-/* ===== 7. 앱 상세 (apps/stin 등) =====
+/* ===== 7. 앱 상세 · 고객지원 (apps/stin/ 등) =====
  * 앱 자체 브랜드 색은 앱 상세 페이지(와 앱 목록의 카드 그림)에서만 쓴다.
  * 앱마다 아래처럼 brand-앱이름 클래스를 하나 만들고,
  * 상세 페이지 <body>와 앱 목록의 <article class="app-card">에 붙인다.
@@ -1051,20 +981,20 @@ section[id],
   margin-top: 40px;
   font-size: 14px;
   line-height: 1.43;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--brand-ink);
 }
 
 .app-hero h1 {
   margin: 8px 0 12px;
-  font-size: clamp(28px, 3.4vw, 36px);
+  font-size: clamp(34px, 4.4vw, 52px);
   font-weight: 700;
 }
 
 .app-hero__lead {
   max-width: 760px;
-  font-size: 17px;
+  font-size: 20px;
   line-height: 1.75;
   color: var(--color-muted);
 }
@@ -1093,7 +1023,7 @@ section[id],
   grid-template-columns: 96px 1fr;
   align-content: start;
   border-top: 2px solid var(--color-ink);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .app-info dt,
@@ -1104,6 +1034,19 @@ section[id],
 
 .app-info dt {
   color: var(--color-subtle);
+}
+
+/* 표 안 링크 (고객지원 페이지 →). 누르는 높이 44px 이상이 되도록 위아래 여백을 줌 */
+.app-info__link {
+  display: inline-block;
+  margin-block: -12px;
+  padding-block: 12px;
+  font-weight: 600;
+  color: var(--color-accent-ink);
+}
+
+.app-info__link:hover {
+  text-decoration: underline;
 }
 
 .app-info .stores {
@@ -1119,7 +1062,7 @@ section[id],
 
 .app-detail h2 {
   margin: 64px 0 20px;
-  font-size: 20px;
+  font-size: 34px;
   line-height: 1.4;
   font-weight: 700;
 }
@@ -1128,10 +1071,18 @@ section[id],
   margin: 48px 0 16px;
 }
 
+/* 특징 카드: 모바일 1열 → 640px 이상 2열(2×2).
+   제목이 24px라 4열로 두면 긴 제목이 두 줄로 넘어가 카드 높이가 어긋난다. */
 .feature-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: 1fr;
   gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .feature-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .feature-list li {
@@ -1145,12 +1096,12 @@ section[id],
 }
 
 .feature-list .title {
-  font-size: 16px;
+  font-size: 24px;
   font-weight: 700;
 }
 
 .feature-list .text {
-  font-size: 14px;
+  font-size: 18px;
   line-height: 1.65;
   color: var(--color-muted);
 }
@@ -1161,7 +1112,7 @@ section[id],
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -1188,12 +1139,37 @@ section[id],
   flex-direction: column;
   gap: 6px;
   margin-top: 16px;
-  padding-left: 20px;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.625;
   color: var(--color-muted);
 }
 
 .app-detail__back {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
   margin-top: 64px;
+}
+
+/* 자주 묻는 질문 (고객지원 페이지) */
+.faq {
+  border-top: 2px solid var(--color-ink);
+}
+
+.faq > div {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-line-soft);
+}
+
+.faq dt {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.faq dd {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-muted);
 }
