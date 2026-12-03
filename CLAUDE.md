@@ -1,6 +1,6 @@
 # tsc-homepage
 
-티에스씨 주식회사(TSC Co., Ltd.) 공식 홈페이지. 도메인 `tscompany.kr`, GitHub Pages가 `main` 브랜치 루트(/)를 그대로 배포한다(빌드 없음).
+티에스씨 주식회사(TSC Co., Ltd.) 공식 홈페이지. 도메인 `tscompany.kr`. 회사 웹 서버에 파일을 그대로 올려 배포한다(빌드 없음). GitHub Pages는 쓰지 않으므로 `CNAME` 파일은 두지 않는다.
 
 모든 답변은 한국어로 한다.
 
@@ -19,7 +19,7 @@
 - 헤더 · 푸터는 세 파일에 복사되어 있다(`<!-- ===== 공통 헤더/푸터` 주석). 고칠 때 세 파일 모두 같이 고친다. 푸터 제목 문구만 페이지마다 다르다.
 - 콘텐츠(실적 · 연혁 · R&D · 앱)는 HTML에 직접 들어 있다. 개수 표시(실적 분야 버튼의 count, "서비스 N개", 메인 핵심 숫자)는 목록과 함께 손으로 맞춘다.
 - 앱 브랜드 색은 `css/style.css`의 `.brand-<slug>` 클래스(`--brand-ink`, `--brand-surface`, `--brand-line`)에 한 번만 정의하고, 상세 페이지 `<body>`와 앱 목록 카드 `<article>`에 그 클래스를 붙인다.
-- 이미지: `images/logo.png`, 루트에 `favicon.ico` · `apple-touch-icon.png` · `og-image.png` · `CNAME`(tscompany.kr).
+- 이미지: `images/logo.png`, 루트에 `favicon.ico` · `apple-touch-icon.png` · `og-image.png`.
 
 ## 링크 · 경로 규칙
 - 파일 더블클릭(file://)으로도 동작해야 하므로 링크 · 이미지 · CSS 경로는 **상대경로**로 쓴다. `/`로 시작하는 루트 절대경로 금지.
@@ -43,4 +43,4 @@
 
 ## 확인 방법
 - `index.html`을 브라우저로 직접 열어 확인(서버 불필요). 데스크톱 1440px · 모바일 390px 두 폭에서 본다.
-- 배포: `main`에 push하면 GitHub Pages(build_type: legacy)가 그대로 반영. push · PR · main 병합은 사용자 확인 후에만.
+- 배포: 회사 서버 웹 루트에 파일을 그대로 업로드(서버 종류 · 방법은 아직 미정). push · PR · 배포는 사용자 확인 후에만.

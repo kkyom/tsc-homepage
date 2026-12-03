@@ -15,7 +15,7 @@ images/logo.png         로고
 favicon.ico             브라우저 탭 아이콘
 apple-touch-icon.png    아이폰 홈 화면 아이콘
 og-image.png            카카오톡 · 문자 등으로 링크를 보낼 때 뜨는 미리보기 그림
-CNAME                   도메인 설정 (tscompany.kr) — 지우거나 고치지 마세요
+README.md               이 안내 문서 (서버에 올리지 않아도 됨)
 ```
 
 ## 미리보기
@@ -27,8 +27,11 @@ CNAME                   도메인 설정 (tscompany.kr) — 지우거나 고치�
 
 ## 배포 (홈페이지에 반영하기)
 
-GitHub 저장소의 `main` 브랜치에 파일을 올리면 1–2분 뒤 https://tscompany.kr 에 자동으로 반영됩니다(GitHub Pages).
-GitHub 웹사이트에서 파일을 열고 연필 아이콘(Edit)으로 직접 고친 뒤 "Commit changes"를 눌러도 됩니다.
+회사 웹 서버의 홈페이지 폴더(웹 루트)에 위 파일들을 폴더 구조 그대로 올리면 반영됩니다(FTP 등). 서버에 따로 설치하거나 설정할 프로그램은 없습니다.
+고친 파일만 다시 올려도 됩니다. 반영이 안 보이면 브라우저에서 강력 새로고침(Ctrl+F5, Mac은 ⌘⇧R)을 해 보세요.
+
+- 도메인(tscompany.kr) 연결과 HTTPS 인증서는 서버(호스팅) 쪽에서 설정합니다.
+- 도메인이 바뀌면 세 HTML 파일 `<head>` 안의 `https://tscompany.kr/…` 주소(canonical, og:url, og:image)도 새 도메인으로 고칩니다.
 
 ## 자주 하는 수정
 
