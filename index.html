@@ -71,20 +71,20 @@
         </div>
       </section>
 
-      <!-- 핵심 정보 (숫자 4칸) -->
+      <!-- 핵심 정보 (숫자 4칸) — 앞의 3칸은 누르면 해당 설명으로 이동 -->
       <section id="about" class="highlights" aria-label="핵심 정보">
         <div class="container">
           <dl>
-            <div>
-              <dt>핵심 사업분야</dt>
+            <div class="highlight--link">
+              <dt><a href="#business">핵심 사업분야<span class="arrow" aria-hidden="true"> →</span></a></dt>
               <dd>4</dd>
             </div>
-            <div>
-              <dt>국가 R&amp;D 과제 수행</dt>
+            <div class="highlight--link">
+              <dt><a href="#rnd">국가 R&amp;D 과제 수행<span class="arrow" aria-hidden="true"> →</span></a></dt>
               <dd>6</dd>
             </div>
-            <div>
-              <dt>해외 사업 참여</dt>
+            <div class="highlight--link">
+              <dt><a href="#projects-overseas">해외 사업 참여<span class="arrow" aria-hidden="true"> →</span></a></dt>
               <dd>5</dd>
             </div>
             <div>
@@ -360,24 +360,11 @@
           </div>
         </div>
       </section>
-
-      <!-- 앱 개발 사업 안내 (엔지니어링과 별도 사업 — 메인에서는 이 한 줄로만 안내) -->
-      <section class="app-banner" aria-label="앱 개발 사업">
-        <div class="container app-banner__inner">
-          <div class="app-banner__text">
-            <p class="app-banner__label">APP DEVELOPMENT</p>
-            <p>티에스씨㈜는 엔지니어링과 별도로 <strong>앱 개발 사업</strong>을 운영합니다.</p>
-          </div>
-          <a href="apps/index.html" class="text-link">앱 개발 사업 보기 →</a>
-        </div>
-      </section>
     </main>
 
-    <!-- ===== 공통 푸터: 3개 파일 모두 같이 수정 (맨 위 제목 문구만 페이지마다 다름) =====
-         전화·이메일이 정해지면 주소 아래에 <dt>전화</dt><dd>…</dd> 형식으로 추가 -->
+    <!-- ===== 공통 푸터: 3개 파일 모두 같이 수정 (맨 위 제목 문구만 페이지마다 다름) ===== -->
     <footer id="contact" class="site-footer">
       <div class="container">
-        <h2 class="site-footer__title">프로젝트에 맞는 해석과 설계,<br />지금 상의해 보세요.</h2>
         <dl class="site-footer__info">
           <dt class="company-name">티에스씨 주식회사</dt>
           <dd>TSC Co., Ltd.</dd>

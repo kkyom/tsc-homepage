@@ -452,6 +452,34 @@ section[id],
   color: var(--color-muted);
 }
 
+/* 누르면 해당 섹션으로 이동하는 칸: 글자 링크의 누르는 영역을 칸 전체로 넓힘 */
+.highlight--link {
+  position: relative;
+}
+
+.highlight--link a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.highlight--link .arrow {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.highlight--link:hover dd,
+.highlight--link:hover dt,
+.highlight--link:focus-within dd,
+.highlight--link:focus-within dt {
+  color: var(--color-accent-ink);
+}
+
+.highlight--link:hover .arrow,
+.highlight--link:focus-within .arrow {
+  opacity: 1;
+}
+
 .highlights dd {
   font-size: 40px;
   line-height: 1.25;
