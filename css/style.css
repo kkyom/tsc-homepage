@@ -869,8 +869,10 @@ section.history {
 /* 앱 화면 이미지가 없을 때 쓰는 브랜드 색 블록 (색은 카드에 붙인 brand-앱이름 클래스에서) */
 .app-card__cover {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 16px;
   height: 240px;
   background: var(--brand-surface);
   color: var(--brand-ink);
@@ -881,6 +883,14 @@ section.history {
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: 0.12em;
+}
+
+/* 앱 아이콘 (있는 앱만). 그림이 정사각형이라 모서리는 여기서 둥글게 깎는다 */
+.app-card__icon {
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--brand-line);
+  border-radius: 22px;
 }
 
 .app-card__cover-img {
@@ -967,6 +977,13 @@ section.history {
   --brand-line: #EFE7EC;
 }
 
+/* 먹든말든 (구 칼캘): 앱의 남색 brandPrimary 기준 */
+.brand-meokdeunmaldeun {
+  --brand-ink: #525D8B;
+  --brand-surface: #EEEFF3;
+  --brand-line: #E3E7ED;
+}
+
 .app-hero {
   border-bottom: 1px solid var(--color-line);
   background: var(--color-sand);
@@ -978,12 +995,22 @@ section.history {
 }
 
 .app-hero__name {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-top: 40px;
   font-size: 14px;
   line-height: 1.43;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--brand-ink);
+}
+
+.app-hero__icon {
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--color-line);
+  border-radius: 13px;
 }
 
 .app-hero h1 {
@@ -1054,7 +1081,11 @@ section.history {
   gap: 16px;
 }
 
+/* 누르는 영역을 44px 이상으로 키우되(위아래 padding), 줄 높이는 그대로 둔다(같은 만큼 음수 margin) */
 .app-info .stores a {
+  display: inline-block;
+  margin-block: -12px;
+  padding-block: 12px;
   font-weight: 600;
   color: var(--color-accent-ink);
   text-decoration: underline;
