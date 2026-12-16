@@ -984,6 +984,12 @@ section.history {
   --brand-line: #E3E7ED;
 }
 
+/* 앱 페이지 글은 마지막 줄에 한두 단어만 남지 않게 줄바꿈을 고른다 (지원하지 않는 브라우저는 평소대로) */
+.app-hero,
+.app-detail {
+  text-wrap: pretty;
+}
+
 .app-hero {
   border-bottom: 1px solid var(--color-line);
   background: var(--color-sand);
