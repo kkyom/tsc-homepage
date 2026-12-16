@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>먹든말든 — 앱 개발 사업 | 티에스씨 주식회사</title>
+    <meta name="description" content="하루 섭취 칼로리와 탄수화물 · 단백질 · 지방을 캘린더에 기록하고, 목표 달성 여부를 색으로 보여주는 식단 기록 앱" />
+    <link rel="canonical" href="https://tscompany.kr/apps/meokdeunmaldeun/" />
+    <link rel="icon" href="../../favicon.ico" sizes="48x48 32x32 16x16" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="티에스씨 주식회사" />
+    <meta property="og:image" content="https://tscompany.kr/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="티에스씨 주식회사 로고" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:title" content="먹든말든 — 앱 개발 사업 | 티에스씨 주식회사" />
+    <meta property="og:description" content="하루 섭취 칼로리와 탄수화물 · 단백질 · 지방을 캘린더에 기록하고, 목표 달성 여부를 색으로 보여주는 식단 기록 앱" />
+    <meta property="og:url" content="https://tscompany.kr/apps/meokdeunmaldeun/" />
+    <meta property="og:locale" content="ko_KR" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="../../css/style.css" />
+  </head>
+  <!-- brand-meokdeunmaldeun: 앱 브랜드 색 (css/style.css의 .brand-meokdeunmaldeun) -->
+  <body class="brand-meokdeunmaldeun">
+    <a href="#main" class="skip-link">본문 바로가기</a>
+
+    <!-- ===== 공통 헤더: 7개 파일 모두 같이 수정 (index.html, apps/index.html, apps/stin/ 3개, apps/meokdeunmaldeun/ 2개) ===== -->
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="../../index.html" class="site-header__logo" aria-label="티에스씨 주식회사 홈">
+          <img src="../../images/logo.png" alt="" width="649" height="462" />
+        </a>
+        <nav class="site-nav" aria-label="주 메뉴">
+          <ul>
+            <li><a href="../../index.html#about">회사소개</a></li>
+            <li><a href="../../index.html#business">사업분야</a></li>
+            <li><a href="../../index.html#projects">주요실적</a></li>
+            <li><a href="../../index.html#rnd">연구개발</a></li>
+            <!-- 구분선 뒤는 별도 사업(앱 개발) -->
+            <li class="divider" aria-hidden="true"></li>
+            <li><a href="../index.html" aria-current="page">앱 개발</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <!-- ===== 공통 헤더 끝 ===== -->
+
+    <main id="main">
+      <section class="app-hero">
+        <div class="container app-hero__inner">
+          <nav class="breadcrumb" aria-label="현재 위치">
+            <a href="../../index.html">홈</a><span aria-hidden="true">/</span>
+            <a href="../index.html">앱 개발</a><span aria-hidden="true">/</span>
+            <span class="current" aria-current="page">먹든말든</span>
+          </nav>
+          <p class="app-hero__name">
+            <!-- 앱 아이콘: 바꾸려면 images/apps/meokdeunmaldeun-icon.png 파일을 같은 이름으로 덮어쓴다 -->
+            <img class="app-hero__icon" src="../../images/apps/meokdeunmaldeun-icon.png" alt="" width="56" height="56" />
+            먹든말든
+          </p>
+          <!-- <br />: 넓은 화면에서 뜻이 끊기는 자리(절이 끝나는 곳)에서만 줄을 바꾼다 -->
+          <h1>오늘 뭘 먹었는지, 목표까지 얼마나 남았는지<br />캘린더 한 장으로</h1>
+          <p class="app-hero__lead">
+            하루 섭취 칼로리와 탄수화물&nbsp;·&nbsp;단백질&nbsp;·&nbsp;지방 양을 캘린더에 기록하고,<br />
+            목표 대비 진행 상황을 한눈에 보여줍니다.<br />
+            음식 검색, 영양성분표 사진, 음식 사진으로 입력을 줄였습니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="app-detail">
+        <div class="container">
+          <div class="app-detail__top">
+            <!-- 앱 화면 이미지가 생기면 여기에 추가:
+                 <img class="app-detail__cover" src="../../images/apps/meokdeunmaldeun.png" alt="먹든말든 앱 화면" /> -->
+            <dl class="app-info">
+              <dt>개요</dt>
+              <dd>"하루에 얼마나 먹어야 하고, 오늘은 잘 먹었나"에 답하는 칼로리 캘린더 식단&nbsp;기록&nbsp;서비스</dd>
+              <dt>이전 이름</dt>
+              <dd>칼캘</dd>
+              <dt>분야</dt>
+              <dd>건강 · 라이프스타일</dd>
+              <dt>플랫폼</dt>
+              <dd>iPhone</dd>
+              <dt>상태</dt>
+              <dd>자체 서비스 · App Store 출시 (2026년 9월)</dd>
+              <dt>고객지원</dt>
+              <dd><a class="app-info__link" href="support.html">고객지원 페이지 →</a></dd>
+              <dt>다운로드</dt>
+              <dd class="stores">
+                <!-- 주소는 앱 이름 없이 숫자 ID만 둔 형태(앱 이름이 바뀌어도 그대로 동작) -->
+                <a href="https://apps.apple.com/kr/app/id6802026331" rel="noopener">App Store</a>
+              </dd>
+            </dl>
+          </div>
+
+          <h2>이런 점이 다릅니다</h2>
+          <ul class="feature-list">
+            <li>
+              <p class="title">캘린더로 보는 내 식단</p>
+              <p class="text">날짜마다 목표를 달성했는지, 근접했는지, 벗어났는지 색으로 표시되어 한 달 흐름이 한눈에 보임</p>
+            </li>
+            <li>
+              <p class="title">나에게 맞는 목표 자동 계산</p>
+              <p class="text">나이 · 체중 · 목표 체중 · 활동량과 목적(감량 · 유지 · 근육 증가 등)을 입력하면 하루 칼로리와 탄 · 단 · 지 목표를 계산</p>
+            </li>
+            <li>
+              <p class="title">네 가지 방법으로 빠르게 기록</p>
+              <p class="text">식품의약품안전처 데이터베이스 검색, 영양성분표 사진 인식, 음식 사진 분석, 자주 먹는 음식을 모은 마이 식단</p>
+            </li>
+            <li>
+              <p class="title">기록을 잊지 않게 알림</p>
+              <p class="text">원하는 요일 · 시간에 기록 알림을 직접 만들&nbsp;수&nbsp;있음</p>
+            </li>
+          </ul>
+
+          <h2 class="flow-title">이렇게 사용합니다</h2>
+          <ol class="flow">
+            <li class="step">기초 정보 · 목표 입력</li>
+            <li class="arrow" aria-hidden="true">→</li>
+            <li class="step">목표 칼로리 확인</li>
+            <li class="arrow" aria-hidden="true">→</li>
+            <li class="step">먹은 음식 기록</li>
+            <li class="arrow" aria-hidden="true">→</li>
+            <li class="step step--last">캘린더로 흐름 확인</li>
+          </ol>
+          <ul class="app-notes">
+            <li>로그인 없이 바로 시작할 수 있고, 나중에 로그인하면 그동안의 기록을 계정에 옮겨 여러 기기에서 이어 쓸 수 있습니다.</li>
+            <li>목표 날짜를 바꾸면 하루 목표 칼로리도 그에 맞게 다시 계산합니다.</li>
+            <li>앱이 계산하는 목표는 참고용이며, 의료 상담을 대신하지 않습니다.</li>
+          </ul>
+
+          <p class="app-detail__back">
+            <a href="../index.html" class="text-link">← 앱 개발 사업 목록</a>
+            <a href="support.html" class="text-link">먹든말든 고객지원 →</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== 공통 푸터: 7개 파일 모두 같이 수정 (모든 페이지 똑같음) =====
+         사업자 정보(상호 · 대표자 · 사업자등록번호 · 주소 · 전화)는 전자상거래법 표시 항목이라 빼지 않는다 -->
+    <footer id="contact" class="site-footer">
+      <div class="container">
+        <dl class="site-footer__info">
+          <dt class="company-name">티에스씨 주식회사</dt>
+          <dd>TSC Co.,Ltd</dd>
+          <dt>대표자</dt>
+          <dd>김승욱</dd>
+          <dt>사업자등록번호</dt>
+          <dd>285-81-03757</dd>
+          <dt>주소</dt>
+          <dd>경기도 광명시 일직로 43, 비동 12층 1208호(일직동, 지아이디씨)</dd>
+          <dt>전화</dt>
+          <dd>02-2138-1240</dd>
+          <dt>이메일</dt>
+          <dd>support@tscompany.kr</dd>
+          <!-- 통신판매업 신고번호: 신고증이 나오면 아래 주석을 풀고 번호를 넣는다
+          <dt>통신판매업 신고번호</dt>
+          <dd>제0000-경기광명-0000호</dd>
+          -->
+        </dl>
+        <p class="site-footer__copyright">© 2026 TSC Co.,Ltd All rights reserved.</p>
+      </div>
+    </footer>
+    <!-- ===== 공통 푸터 끝 ===== -->
+  </body>
+</html>
